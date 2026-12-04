@@ -13,7 +13,7 @@ mw = len(cools[0])
 #find the corners and shit
 
 def lazers(x, y):
-    i, j = (1, 0)
+    i = 1
     ret = 0
     while (x+i < mw):
         if cools[y][x + i] == "#":
