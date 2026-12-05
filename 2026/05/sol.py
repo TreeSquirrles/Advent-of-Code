@@ -3,11 +3,9 @@ import sys
 file = sys.argv[1]
 
 def action(n: int, a: str):
-    pn = n
-    def should(u):
-        return len(str(u)) > 4
     if len(a) == 1:
         n = int(str(n) + a)
+        print(n)
     if a[0] == "*":
         n =  n * int(a[1])
     if a[0] == "/":
@@ -28,21 +26,27 @@ def action(n: int, a: str):
 with open(file) as f:
     actions = [i[1:-1] for i in f.readline().split()]
     actions.append("nothing")
-searched = set()
 
-queue = [0]
+nums = set()
+for i in actions:
+    if i == "bksp":
+        continue
+    for j in actions:
+        for k in actions:
+            p = 0
+            p = action(p, i)
+            if p == -1:
+                continue
+            p = action(p, j)
+            if p == -1:
+                continue
+            p = action(p, k)
+            if p == -1:
+                continue
+            if p not in nums:
+                nums.add(p)
 
-while len(queue) > 0:
-    p = queue[0]
-    if p not in searched:
-        searched.add(p)
-    for i in actions:
-        p = action(p, i)
-        if p not in searched:
-            queue.append(p)
-            
-
-print(sum(searched))
+print(sum(nums))
 
 
 
