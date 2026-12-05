@@ -22,11 +22,7 @@ for i in actions:
     if i == "bksp": continue
     for j in actions:
         for k in actions:
-            p = 0
-            p = action(p, i)
-            p = action(p, j)
-            p = action(p, k)
-            if p not in nums:
-                nums.add(p)
+            p = action(action(action(0, i), j), k)
+            if p not in nums: nums.add(p)
 
 print(sum(nums))
