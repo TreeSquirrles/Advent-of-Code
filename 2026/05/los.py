@@ -58,7 +58,3 @@ while len(queue) > 0:
 
 print(sum(searched))
 
-
-
-
-
